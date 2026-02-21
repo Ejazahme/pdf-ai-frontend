@@ -1,0 +1,53 @@
+<!-- src/app/pages/projects-list/projects-list.component.html -->
+
+<div class="projects-page">
+  <div class="page-header">
+    <h1>📂 All Projects</h1>
+    <a routerLink="/" class="btn-new">+ New Project</a>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner-large"></div>
+    <p>Loading projects...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-banner" *ngIf="errorMessage && !isLoading">
+    ⚠️ {{ errorMessage }}
+    <button (click)="loadProjects()">Retry</button>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="!isLoading && !errorMessage && projects.length === 0">
+    <p>No projects yet. <a routerLink="/">Create your first project →</a></p>
+  </div>
+
+  <!-- Project cards -->
+  <div class="projects-grid" *ngIf="!isLoading && projects.length > 0">
+    <a
+      *ngFor="let project of projects"
+      [routerLink]="['/project', project.id]"
+      class="project-card"
+    >
+      <div class="card-top">
+        <h2 class="project-name">{{ project.name }}</h2>
+        <span class="status-badge" [ngClass]="getStatusClass(project.status)">
+          {{ project.status | titlecase }}
+        </span>
+      </div>
+
+      <div class="project-stats" *ngIf="project.total_images > 0">
+        <span class="stat">📄 {{ project.total_images }} pages</span>
+        <span class="stat stat-ok">✅ {{ project.total_completed }}</span>
+        <span class="stat stat-err" *ngIf="project.total_failed > 0"
+          >❌ {{ project.total_failed }}</span
+        >
+      </div>
+      <div class="card-footer">
+        <span class="date">{{ project.created_at | date: 'dd MMM yyyy, HH:mm' }}</span>
+        <span class="view-link">View results →</span>
+      </div>
+    </a>
+  </div>
+</div>

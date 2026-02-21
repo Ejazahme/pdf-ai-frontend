@@ -1,0 +1,79 @@
+<!-- src/app/pages/upload/upload.component.html -->
+
+<div class="upload-page">
+  <div class="upload-card">
+    <!-- Header -->
+    <div class="card-header">
+      <h1>🖼️ PDF Image Analyser</h1>
+      <p class="subtitle">Upload a PDF. Every page will be analysed by Gemini AI.</p>
+    </div>
+
+    <!-- Form -->
+    <form (ngSubmit)="submit()" #uploadForm="ngForm" novalidate>
+      <!-- Project Name -->
+      <div class="form-group">
+        <label for="projectName">Project Name <span class="required">*</span></label>
+        <input
+          id="projectName"
+          type="text"
+          [(ngModel)]="projectName"
+          name="projectName"
+          placeholder="e.g. Invoice Batch Q1 2026"
+          required
+          maxlength="255"
+          class="form-control"
+        />
+      </div>
+
+      <!-- Prompt -->
+      <div class="form-group">
+        <label for="prompt">Gemini Prompt <span class="required">*</span></label>
+        <textarea
+          id="prompt"
+          [(ngModel)]="prompt"
+          name="prompt"
+          rows="4"
+          placeholder="Describe what you want Gemini to extract or analyse from each page..."
+          required
+          class="form-control"
+        ></textarea>
+        <small class="hint">This prompt will be sent to Gemini for every page of the PDF.</small>
+      </div>
+
+      <!-- PDF Upload -->
+      <div class="form-group">
+        <label>Upload PDF <span class="required">*</span></label>
+        <div class="upload-area">
+          <label class="upload-btn" for="pdfInput">
+            📄 Select PDF
+            <input
+              id="pdfInput"
+              type="file"
+              accept=".pdf,application/pdf"
+              (change)="onFileSelected($event)"
+              class="hidden-input"
+            />
+          </label>
+        </div>
+
+        <!-- Selected file -->
+        <div class="file-selected" *ngIf="selectedFile">
+          <span class="file-icon">📄</span>
+          <span class="file-name">{{ selectedFile.name }}</span>
+          <span class="file-size">({{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB)</span>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div class="error-banner" *ngIf="errorMessage">⚠️ {{ errorMessage }}</div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-primary" [disabled]="!isFormValid || isLoading">
+        <span *ngIf="!isLoading">🚀 Start Analysis</span>
+        <span *ngIf="isLoading" class="loading-text">
+          <span class="spinner"></span> Processing... please wait
+        </span>
+      </button>
+    </form>
+  </div>
+</div>

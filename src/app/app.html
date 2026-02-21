@@ -1,0 +1,14 @@
+<!-- Global app shell: navbar + router outlet -->
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a routerLink="/" class="nav-brand">PDF Analyser</a>
+    <div class="nav-links">
+      <a routerLink="/" class="nav-link">Upload</a>
+      <a routerLink="/projects" class="nav-link">Projects</a>
+    </div>
+  </div>
+</nav>
+
+<main class="app-main">
+  <router-outlet />
+</main>
